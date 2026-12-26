@@ -170,7 +170,7 @@ namespace operation_data {
 
   DEFINE_OPERATION_DATA_CLASS(Defrosting, 0x40, 0x0c, uint8_t, bool,
     mosi_frame[DB9] == 0x0c && (mosi_frame[DB6] & 0x80) == 0 && (mosi_frame[DB10] & 0x30) == 0x10,
-    mosi_frame[DB10] & 0b1,
+    mosi_frame[DB10] & 0x01,
     this->last_value)
 
   DEFINE_OPERATION_DATA_CLASS(CompressorTotalRunHours, 0x40, 0x1e, uint8_t, uint16_t,
@@ -193,6 +193,15 @@ namespace operation_data {
     mosi_frame[DB11] & 0x20,
     this->last_value)
 
+//  DEFINE_OPERATION_DATA_CLASS(StatusErrorCode, 0x00, 0x00, uint8_t, uint8_t,
+//    true,
+//    mosi_frame[DB4],
+//    this->last_value)
+
+  DEFINE_OPERATION_DATA_CLASS(LastErrorCode, 0xc0, 0x45, uint8_t, uint8_t,
+    mosi_frame[DB9] == 0x45 && (mosi_frame[DB6] & 0x80) != 0 && mosi_frame[DB10] == 0x11,
+    mosi_frame[DB11],
+    this->last_value)
 
   class State {
   public:
@@ -228,7 +237,8 @@ namespace operation_data {
         &this->outdoor_discharge_pipe_super_heat_temperature_, // 18 times no match
         &this->outdoor_expansion_valve_pulse_rate_, // 39 times no match
         &this->energy_used_, // instant
-        &this->silent_operation_
+        &this->silent_operation_, 
+        &this->last_error_code_
       };
     }
 
@@ -253,7 +263,8 @@ namespace operation_data {
         &this->outdoor_discharge_pipe_super_heat_temperature_,
         &this->outdoor_expansion_valve_pulse_rate_,
         &this->energy_used_,
-        &this->silent_operation_
+        &this->silent_operation_,
+        &this->last_error_code_
       };
     }
 
@@ -349,6 +360,7 @@ namespace operation_data {
     OutdoorExpansionValvePulseRate outdoor_expansion_valve_pulse_rate_;
     EnergyUsed energy_used_;
     SilentOperation silent_operation_;
+    LastErrorCode last_error_code_;
 
     uint32_t timeouts = 0;
 
