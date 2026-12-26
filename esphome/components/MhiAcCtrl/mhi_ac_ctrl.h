@@ -276,6 +276,7 @@ public:
         opdatas->compressor_total_run_hours_.enabled = this->compressor_total_run_hours_sensor_;
         opdatas->outdoor_expansion_valve_pulse_rate_.enabled = this->outdoor_expansion_valve_pulse_rate_sensor_;
         opdatas->energy_used_.enabled = this->energy_used_sensor_;
+        opdatas->last_error_number_.enabled = this->last_error_number_sensor_;
 #ifdef USE_BINARY_SENSOR
         opdatas->defrosting_.enabled = this->defrosting_binary_sensor_;
 #endif
@@ -499,6 +500,7 @@ protected:
       update_sensor(this->compressor_total_run_hours_sensor_, &opdatas->compressor_total_run_hours_);
       update_sensor(this->outdoor_expansion_valve_pulse_rate_sensor_, &opdatas->outdoor_expansion_valve_pulse_rate_);
       update_sensor(this->energy_used_sensor_, &opdatas->energy_used_);
+      update_sensor(this->last_error_number_sensor_, &opdatas->last_error_number_);
 #ifdef USE_BINARY_SENSOR
       update_binary(this->defrosting_binary_sensor_, &opdatas->defrosting_);
 #endif
