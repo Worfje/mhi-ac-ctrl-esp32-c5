@@ -624,6 +624,7 @@ protected:
     SUB_SENSOR(compressor_total_run_hours)
     SUB_SENSOR(outdoor_expansion_valve_pulse_rate)
     SUB_SENSOR(energy_used)
+    SUB_SENSOR(last_error_number)
 #ifdef USE_BINARY_SENSOR
     SUB_BINARY_SENSOR(defrosting)
 #endif
