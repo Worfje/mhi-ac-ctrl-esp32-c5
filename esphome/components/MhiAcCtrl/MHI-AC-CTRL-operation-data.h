@@ -210,7 +210,7 @@ namespace operation_data {
       xSemaphoreGive(this->value_semaphore_handle_);
     }
 
-    std::array<OperationData*, 23> get_all() {
+    std::array<OperationData*, 24> get_all() {
       // Not all OperationData is equally fast to retrieve. Interleave slow and instant ones, might help?
       return {
         &this->current_, // instant
@@ -242,7 +242,7 @@ namespace operation_data {
       };
     }
 
-    std::array<OperationData*, 20> get_all_unique() {
+    std::array<OperationData*, 21> get_all_unique() {
       return {
         &this->current_,
         &this->set_temperature_,
