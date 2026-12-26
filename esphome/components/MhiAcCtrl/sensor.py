@@ -53,6 +53,7 @@ CONF_OUTDOOR_FAN_SPEED = "outdoor_fan_speed"
 CONF_COMPRESSOR_TOTAL_RUN_HOURS = "compressor_total_run_hours"
 CONF_OUTDOOR_EXPANSION_VALVE_PULSE_RATE = "outdoor_expansion_valve_pulse_rate"
 CONF_ENERGY_USED = "energy_used"
+CONF_LAST_ERROR_NUMBER = "last_error_number"
 
 TYPES = [
     CONF_INTEGRATED_TOTAL_ENERGY,
@@ -78,7 +79,8 @@ TYPES = [
     CONF_OUTDOOR_FAN_SPEED,
     CONF_COMPRESSOR_TOTAL_RUN_HOURS,
     CONF_OUTDOOR_EXPANSION_VALVE_PULSE_RATE,
-    CONF_ENERGY_USED
+    CONF_ENERGY_USED,
+    CONF_LAST_ERROR_NUMBER
 ]
 
 MhiFrameErrors = cg.global_ns.class_("MhiFrameErrors", cg.Component, sensor.Sensor)
@@ -255,6 +257,13 @@ CONFIG_SCHEMA = cv.All(
                 icon="mdi:lightning-bolt",
                 unit_of_measurement=UNIT_KILOWATT_HOURS,
                 state_class=STATE_CLASS_TOTAL_INCREASING,
+            ),
+            cv.Optional(CONF_LAST_ERROR_NUMBER): sensor.sensor_schema(
+                accuracy_decimals=0,
+                entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
+                icon="mdi:shield-alert-outline",
+                state_class=STATE_CLASS_MEASUREMENT,
+                unit_of_measurement=UNIT_EMPTY
             ),
         }
     )
