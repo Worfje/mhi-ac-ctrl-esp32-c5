@@ -238,7 +238,7 @@ namespace operation_data {
         &this->outdoor_expansion_valve_pulse_rate_, // 39 times no match
         &this->energy_used_, // instant
         &this->silent_operation_, 
-        &this->last_error_code_
+        &this->last_error_number_
       };
     }
 
@@ -264,7 +264,7 @@ namespace operation_data {
         &this->outdoor_expansion_valve_pulse_rate_,
         &this->energy_used_,
         &this->silent_operation_,
-        &this->last_error_code_
+        &this->last_error_number_
       };
     }
 
@@ -360,7 +360,7 @@ namespace operation_data {
     OutdoorExpansionValvePulseRate outdoor_expansion_valve_pulse_rate_;
     EnergyUsed energy_used_;
     SilentOperation silent_operation_;
-    LastErrorCode last_error_code_;
+    LastErrorCode last_error_number_;
 
     uint32_t timeouts = 0;
 
